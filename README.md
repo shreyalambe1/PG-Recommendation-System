@@ -39,7 +39,7 @@ GOOGLE_MAPS_API_KEY=PASTE_YOUR_REAL_KEY_HERE
 ```
 
 6. The shared loader reads the key through:
-   [config/google_maps.php](/mnt/c/xampp_new/htdocs/pg_system/config/google_maps.php)
+   `config/google_maps.php`
 
 For localhost safety, restrict the key to your dev referrers such as:
 
@@ -104,3 +104,4 @@ After setup, they can run the same localhost URL:
 - Check that `GOOGLE_MAPS_API_KEY` is present in your local `.env` file.
 - Make sure billing and API restrictions are configured correctly in Google Cloud.
 - Verify localhost referrer restrictions if autocomplete does not load.
+
