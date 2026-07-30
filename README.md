@@ -104,4 +104,7 @@ After setup, they can run the same localhost URL:
 - Check that `GOOGLE_MAPS_API_KEY` is present in your local `.env` file.
 - Make sure billing and API restrictions are configured correctly in Google Cloud.
 - Verify localhost referrer restrictions if autocomplete does not load.
+<<<<<<< HEAD
 
+=======
+>>>>>>> 7cc1009 (Initial project import)
