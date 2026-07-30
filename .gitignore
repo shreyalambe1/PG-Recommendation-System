@@ -1,0 +1,30 @@
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Environment and local secrets
+.env
+.env.*
+
+# Runtime files
+*.log
+cookie.txt
+
+# Uploaded user files
+uploads/
+
+# Archives and shortcuts
+*.zip
+*.lnk
+
+# IDE/editor
+.vscode/
+.idea/
+
+# Dependency folders
+node_modules/
+
+# Composer
+vendor/
+composer.lock

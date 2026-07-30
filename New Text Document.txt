@@ -1,0 +1,222 @@
+<?php
+session_start();
+include 'db.php';
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PG Finder</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.container {
+  width: 80%;
+  margin: auto;
+  padding: 20px;
+  color: white;
+}
+
+.box {
+  background: rgba(255,255,255,0.15);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  background: #4CAF50;
+  color: white;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.logout-btn {
+  background: red;
+}
+
+.pg-list {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pg-card {
+  background: white;
+  color: black;
+  padding: 15px;
+  width: 30%;
+  border-radius: 10px;
+}
+.hidden { display:none; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏠 PG Recommendation</h2>
+
+<!-- REGISTER -->
+<div class="box <?php if(isset($_SESSION['user'])) echo 'hidden'; ?>" id="registerBox">
+  <h3>Register</h3>
+
+  <form method="POST">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+
+    <button type="submit" name="register">Register</button>
+  </form>
+</div>
+
+<!-- LOGIN -->
+<div class="box <?php if(isset($_SESSION['user'])) echo 'hidden'; ?>" id="loginBox">
+  <h3>Login</h3>
+
+  <form method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+
+    <button type="submit" name="login">Login</button>
+  </form>
+</div>
+
+<!-- SEARCH -->
+<div class="box <?php if(!isset($_SESSION['user'])) echo 'hidden'; ?>" id="searchBox">
+  <h3>Search PG</h3>
+
+  <form method="GET">
+    <input type="text" name="location" placeholder="Enter Location">
+    
+    <select name="price">
+      <option value="">Select Price</option>
+      <option value="5000">Below 5000</option>
+      <option value="10000">Below 10000</option>
+    </select>
+
+    <button type="submit">Search</button>
+  </form>
+
+  <a href="logout.php"><button class="logout-btn">Logout</button></a>
+</div>
+
+<!-- RESULTS -->
+<div class="pg-list">
+<?php
+if(isset($_GET['location']) || isset($_GET['price'])){
+    $location = $_GET['location'];
+    $price = $_GET['price'];
+
+    $sql = "SELECT * FROM pg_listings WHERE 1=1";
+
+    if(!empty($location)){
+        $sql .= " AND location LIKE '%$location%'";
+    }
+
+    if(!empty($price)){
+        $sql .= " AND price <= $price";
+    }
+
+    $result = $conn->query($sql);
+
+    if($result->num_rows > 0){
+        while($row = $result->fetch_assoc()){
+            echo "<div class='pg-card'>";
+            echo "<h3>".$row['location']."</h3>";
+            echo "<p>💰 ₹".$row['price']."</p>";
+            echo "<p>".$row['facilities']."</p>";
+            echo "</div>";
+        }
+    } else {
+        echo "<p>No PG Found</p>";
+    }
+}
+?>
+</div>
+
+</div>
+
+<script>
+// Background images
+let images = [
+  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85",
+  "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2",
+  "https://images.unsplash.com/photo-1618220179428-22790b461013"
+];
+
+let i = 0;
+setInterval(() => {
+  document.body.style.backgroundImage = "url('" + images[i] + "')";
+  i = (i + 1) % images.length;
+}, 4000);
+</script>
+
+</body>
+</html>
+
+<?php
+// REGISTER LOGIC
+if(isset($_POST['register'])){
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $user = $_POST['username'];
+    $pass = $_POST['password'];
+
+    $conn->query("INSERT INTO users(name,email,password,role)
+                  VALUES('$name','$email','$pass','user')");
+
+    echo "<script>alert('Registered Successfully');</script>";
+}
+
+// LOGIN LOGIC
+if(isset($_POST['login'])){
+    $user = $_POST['username'];
+    $pass = $_POST['password'];
+
+    $res = $conn->query("SELECT * FROM users WHERE name='$user' AND password='$pass'");
+
+    if($res->num_rows > 0){
+        $_SESSION['user'] = $res->fetch_assoc();
+        echo "<script>window.location='dashboard.php';</script>";
+    } else {
+        echo "<script>alert('Invalid Login');</script>";
+    }
+}
+?><?php
+$conn = new mysqli("localhost", "root", "", "pg_system");
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+?>
