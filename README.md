@@ -77,7 +77,7 @@ After setup, they can run the same localhost URL:
 - If `pg_system.sql` is not available in your copy, ask your teammate for the latest export and place it in `database/`.
 
 
-<<<<<<< HEAD
+
 
 =======
 >>>>>>> 7cc1009 (Initial project import)
