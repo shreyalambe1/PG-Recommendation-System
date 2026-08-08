@@ -43,5 +43,8 @@ $guestNameForSidebar = trim((string) ($guestNameForSidebar ?? 'Guest'));
   <a href="guest_bookings.php" class="guest-nav-link <?php echo $guestActivePage === 'bookings' ? 'active' : ''; ?>"><i class="fas fa-book-open"></i>My Bookings</a>
   <a href="guest_agreement.php" class="guest-nav-link <?php echo $guestActivePage === 'agreement' ? 'active' : ''; ?>"><i class="fas fa-file-signature"></i>Agreement</a>
   <a href="guest_profile.php" class="guest-nav-link <?php echo $guestActivePage === 'profile' ? 'active' : ''; ?>"><i class="fas fa-user"></i>Profile</a>
-  <a href="logout.php" class="guest-nav-link"><i class="fas fa-sign-out-alt"></i>Logout</a>
+<a href="http://localhost/pg_system/logout.php" class="guest-nav-link">
+    <i class="fas fa-sign-out-alt"></i>
+    Logout
+</a>
 </div>

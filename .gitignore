@@ -36,3 +36,5 @@ composer.lock
  
 # Database local artifacts 
 *.sql~
+"pg_system/pg_system.zip" 
+"pg_system/pg_system.zip" 

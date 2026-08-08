@@ -1,7 +1,7 @@
 <?php
 $ownerActivePage = $ownerActivePage ?? 'dashboard';
 $ownerTopbarLeftHtml = $ownerTopbarLeftHtml ?? '<div class="fw-semibold">Owner Module</div>';
-$ownerRouteBase = $ownerRouteBase ?? 'owner/';
+$ownerRouteBase = $ownerRouteBase ?? '';
 $ownerAppBase = $ownerAppBase ?? '';
 
 if (!isset($pendingCount)) {
@@ -36,10 +36,19 @@ if (!isset($unreadNotifications)) {
         }
     }
 }
-
 if (!isset($ownerImage)) {
-    $ownerImage = !empty($owner['profile_image'] ?? '') ? 'uploads/' . $owner['profile_image'] : 'uploads/default.png';
-    if (!file_exists(__DIR__ . '/../' . $ownerImage)) {
+    $profileImage = trim($owner['profile_image'] ?? '');
+
+    if ($profileImage !== '') {
+        $ownerImage = 'uploads/' . basename($profileImage);
+
+        // Check actual file on server
+        $imageFile = dirname(__DIR__) . '/' . $ownerImage;
+
+        if (!file_exists($imageFile)) {
+            $ownerImage = 'uploads/default.png';
+        }
+    } else {
         $ownerImage = 'uploads/default.png';
     }
 }
@@ -52,14 +61,14 @@ if (!isset($ownerImage)) {
     </div>
 
     <nav class="nav-list">
-      <a class="nav-link-item <?php echo $ownerActivePage === 'dashboard' ? 'active' : ''; ?>" href="<?php echo $ownerRouteBase; ?>dashboard.php"><span class="label"><i class="fas fa-house"></i> Dashboard</span></a>
-      <a class="nav-link-item <?php echo $ownerActivePage === 'pgs' ? 'active' : ''; ?>" href="<?php echo $ownerRouteBase; ?>pgs.php"><span class="label"><i class="fas fa-building"></i> My PGs</span></a>
-      <a class="nav-link-item <?php echo $ownerActivePage === 'rooms' ? 'active' : ''; ?>" href="<?php echo $ownerRouteBase; ?>rooms.php"><span class="label"><i class="fas fa-door-open"></i> Rooms</span></a>
-      <a class="nav-link-item <?php echo $ownerActivePage === 'bookings' ? 'active' : ''; ?>" href="<?php echo $ownerRouteBase; ?>booking_requests.php"><span class="label"><i class="fas fa-calendar-check"></i> Bookings</span><span class="count-badge"><?php echo intval($pendingCount); ?></span></a>
+      <a class="nav-link-item <?php echo $ownerActivePage === 'dashboard' ? 'active' : ''; ?>" href="<?php echo $ownerRouteBase; ?>owner_dashboard.php"><span class="label"><i class="fas fa-house"></i> Dashboard</span></a>
+      <a class="nav-link-item <?php echo $ownerActivePage === 'pgs' ? 'active' : ''; ?>" href="<?php echo $ownerRouteBase; ?>owner_pgs.php"><span class="label"><i class="fas fa-building"></i> My PGs</span></a>
+      <a class="nav-link-item <?php echo $ownerActivePage === 'rooms' ? 'active' : ''; ?>" href="<?php echo $ownerRouteBase; ?>owner_rooms.php"><span class="label"><i class="fas fa-door-open"></i> Rooms</span></a>
+      <a class="nav-link-item <?php echo $ownerActivePage === 'bookings' ? 'active' : ''; ?>" href="<?php echo $ownerRouteBase; ?>owner_booking_requests.php"><span class="label"><i class="fas fa-calendar-check"></i> Bookings</span><span class="count-badge"><?php echo intval($pendingCount); ?></span></a>
     
       <a class="nav-link-item" href="<?php echo $ownerAppBase; ?>notifications.php"><span class="label"><i class="fas fa-bell"></i> Notifications</span><span class="count-badge" id="owner-nav-notification-count"><?php echo intval($unreadNotifications); ?></span></a>
-      <a class="nav-link-item" href="<?php echo $ownerAppBase; ?>edit_profile.php"><span class="label"><i class="fas fa-gear"></i> Profile Settings</span></a>
-      <a class="nav-link-item <?php echo $ownerActivePage === 'agreement' ? 'active' : ''; ?>" href="<?php echo $ownerAppBase; ?>owner_agreement.php"><span class="label"><i class="fas fa-file-signature"></i> Agreement</span></a>
+      <a class="nav-link-item" href="<?php echo $ownerAppBase; ?>owner/edit_profile.php"><span class="label"><i class="fas fa-gear"></i> Profile Settings</span></a>
+      <a class="nav-link-item <?php echo $ownerActivePage === 'agreement' ? 'active' : ''; ?>" href="<?php echo $ownerAppBase; ?>owner/owner_agreement.php"><span class="label"><i class="fas fa-file-signature"></i> Agreement</span></a>
     </nav>
   </aside>
 
@@ -81,11 +90,12 @@ if (!isset($ownerImage)) {
             <span class="fw-semibold"><?php echo htmlspecialchars($owner['name'] ?? 'Owner'); ?></span>
           </button>
           <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="<?php echo $ownerAppBase; ?>profile.php">Profile</a></li>
-            <li><a class="dropdown-item" href="<?php echo $ownerAppBase; ?>edit_profile.php">Profile Settings</a></li>
+            <li><a class="dropdown-item" href="<?php echo $ownerAppBase; ?>owner/profile.php">Profile</a></li>
+            <li><a class="dropdown-item" href="<?php echo $ownerAppBase; ?>owner/edit_profile.php">Profile Settings</a></li>
             <li><a class="dropdown-item" href="<?php echo $ownerRouteBase; ?>dashboard.php">Dashboard</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item text-danger" href="<?php echo $ownerAppBase; ?>logout.php">Logout</a></li>
+			
+            <li><a class="dropdown-item text-danger" href="<?php echo $ownerAppBase; ?>../logout.php">Logout</a></li>
           </ul>
         </div>
       </div>

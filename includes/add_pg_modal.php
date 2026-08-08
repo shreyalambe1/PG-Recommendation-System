@@ -1,6 +1,6 @@
 <?php
 $addPgModalId = $addPgModalId ?? 'addPGModal';
-$addPgAction = $addPgAction ?? 'actions/pg_action.php';
+$addPgAction = "../actions/pg_action.php";
 $addPgValues = $addPgValues ?? [];
 $addPgFacilityValues = array_values(array_filter((array) ($addPgValues['facilities'] ?? [])));
 $addPgGenderValue = $addPgValues['gender'] ?? 'Male';

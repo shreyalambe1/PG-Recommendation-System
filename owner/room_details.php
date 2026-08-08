@@ -1,7 +1,7 @@
 <?php
 session_start();
 require __DIR__ . '/../db.php';
-require __DIR__ . '/../owner_module_helpers.php';
+require_once __DIR__ . '/owner_module_helpers.php';
 
 if (!isset($_SESSION['owner'])) {
     header("Location: ../owner_login.php");
@@ -206,10 +206,14 @@ include __DIR__ . '/../includes/sidebar.php';
               <div class="text-muted">Bed-based room view for <?php echo htmlspecialchars($room['pg_name']); ?>.</div>
             </div>
             <div class="d-flex gap-2 flex-wrap">
-              <a href="../owner_pg_details.php?id=<?php echo intval($room['pg_id']); ?>" class="btn btn-secondary">Back to PG</a>
-              <a href="../edit_room.php?id=<?php echo intval($room['id']); ?>" class="btn btn-primary">Edit Room</a>
-			  			  <a href="../delete_room.php?id=<?php echo intval($room['id']); ?>" class="btn btn-primary">Delete Room</a>
-
+               <a href="owner_pg_details.php?id=<?php echo intval($room['pg_id']); ?>" 
+   class="btn btn-secondary">
+    Back to PG
+</a>
+              <a href="edit_room.php?id=<?php echo intval($room['id']); ?>" class="btn btn-primary">Edit Room</a>
+              <a href="../owner/delete_room.php?id=<?php echo intval($room['id']); ?>" class="btn btn-danger">
+    Delete Room
+</a>
             </div>
           </div>
 

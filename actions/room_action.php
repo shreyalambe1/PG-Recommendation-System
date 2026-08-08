@@ -1,10 +1,10 @@
 <?php
 session_start();
 require __DIR__ . '/../db.php';
-require __DIR__ . '/../owner_module_helpers.php';
+require_once __DIR__ . "/../owner/owner_module_helpers.php";
 
 if (!isset($_SESSION['owner'])) {
-    header("Location: ../owner_login.php");
+    header("Location: ../owner/owner_login.php");
     exit();
 }
 
@@ -32,7 +32,7 @@ function ownerRoomListUrl(int $pgId = 0, bool $showAdd = false): string
         $params['show_add'] = 1;
     }
 
-    return '../owner_rooms.php' . ($params ? '?' . http_build_query($params) : '');
+    return '../owner/owner_rooms.php' . ($params ? '?' . http_build_query($params) : '');
 }
 
 function ownerRoomFacilitiesFromInput(array $input): string
@@ -221,7 +221,7 @@ if (isset($_POST['update_room'])) {
 
     if ($roomId <= 0 || $roomNumber === '' || $pricePerRoom <= 0) {
         ownerSetFlash('Please complete all required room fields.', 'warning');
-        header("Location: ../edit_room.php?id=" . max($roomId, 0));
+        header("Location: ../owner/edit_room.php?id=" . max($roomId, 0));
         exit();
     }
 

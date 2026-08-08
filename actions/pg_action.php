@@ -1,7 +1,7 @@
 <?php
 session_start();
 require __DIR__ . '/../db.php';
-require __DIR__ . '/../owner_module_helpers.php';
+require_once __DIR__ . '/../owner/owner_module_helpers.php';
 
 if (!isset($_SESSION['owner'])) {
     header("Location: ../owner_login.php");

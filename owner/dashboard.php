@@ -3,15 +3,15 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 session_start();
-require __DIR__ . '/../config/db.php';
-require __DIR__ . '/../owner_module_helpers.php';
+require_once __DIR__ . "/../config/db.php";
+require __DIR__ . "/../owner/owner_module_helpers.php";
 
 header("Cache-Control: no-cache, no-store, must-revalidate");
 header("Pragma: no-cache");
 header("Expires: 0");
 
 if (!isset($_SESSION['owner'])) {
-    header("Location: ../owner_login.php");
+   header("Location: owner_login.php");
     exit();
 }
 
@@ -256,10 +256,10 @@ include __DIR__ . '/../includes/sidebar.php';
                       <?php endif; ?>
                     </div>
                     <div class="action-row">
-                      <a href="../owner_pg_details.php?id=<?php echo intval($pg['id']); ?>" class="btn btn-outline-primary btn-sm"><i class="fa fa-eye me-1"></i>View</a>
-                      <a href="../add_room.php?pg_id=<?php echo intval($pg['id']); ?>" class="btn btn-outline-success btn-sm"><i class="fa fa-plus me-1"></i>Add Room</a>
-                      <a href="../edit_pg.php?id=<?php echo intval($pg['id']); ?>" class="btn btn-outline-secondary btn-sm"><i class="fa fa-edit me-1"></i>Edit</a>
-                      <form method="post" action="../delete_pg.php" class="d-inline" onsubmit="return confirm('Delete this PG? This will remove only your own PG listing.');">
+                      <a href="owner_pg_details.php?id=<?php echo intval($pg['id']); ?>" class="btn btn-outline-primary btn-sm"><i class="fa fa-eye me-1"></i>View</a>
+                      <a href="add_room.php?pg_id=<?php echo intval($pg['id']); ?>" class="btn btn-outline-success btn-sm"><i class="fa fa-plus me-1"></i>Add Room</a>
+                      <a href="edit_pg.php?id=<?php echo intval($pg['id']); ?>" class="btn btn-outline-secondary btn-sm"><i class="fa fa-edit me-1"></i>Edit</a>
+                      <form method="post" action="delete_pg.php" class="d-inline" onsubmit="return confirm('Delete this PG? This will remove only your own PG listing.');">
                         <input type="hidden" name="id" value="<?php echo intval($pg['id']); ?>">
                         <button type="submit" class="btn btn-outline-danger btn-sm"><i class="fa fa-trash me-1"></i>Delete PG</button>
                       </form>

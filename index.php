@@ -167,8 +167,8 @@ body {
    
 
     <!-- Always Visible -->
-    <a href="guest_login.php">Guest</a>
-    <a href="owner_login.php">Owner</a>
+    <a href="guest/guest_login.php">Guest</a>
+    <a href="owner/owner_login.php">Owner</a>
   </div>
 
 </div>
@@ -232,7 +232,7 @@ body {
 
 function goToSearch() {
 
-  window.location.href = "explore_pg.php";
+  window.location.href = "guest/explore_pg.php";
 
 }
 

@@ -1,3 +1,3 @@
 <?php
-header("Location: ../owner_pgs.php");
+header("Location: ../owner/owner_pgs.php");
 exit();
