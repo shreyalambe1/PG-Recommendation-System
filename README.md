@@ -8,7 +8,7 @@ PG System is a PHP + MySQL paying guest management project built for localhost/X
 - PHP 8+
 - MySQL
 - Internet connection
-- Google Maps API key
+
 
 ## Installation
 
@@ -23,29 +23,7 @@ PG System is a PHP + MySQL paying guest management project built for localhost/X
 
 If your team keeps the SQL export in a shared location, place it inside the `database/` folder for consistency before importing.
 
-## Google Maps Setup
 
-1. Open:
-   `https://console.cloud.google.com/`
-2. Create or open your Google Cloud project.
-3. Enable:
-   - `Maps JavaScript API`
-   - `Places API`
-4. Generate an API key.
-5. Add the key in your local `.env` file:
-
-```env
-GOOGLE_MAPS_API_KEY=PASTE_YOUR_REAL_KEY_HERE
-```
-
-6. The shared loader reads the key through:
-   `config/google_maps.php`
-
-For localhost safety, restrict the key to your dev referrers such as:
-
-- `http://localhost/*`
-- `http://127.0.0.1/*`
-- `http://localhost:8080/*`
 
 ## Features
 
@@ -64,7 +42,7 @@ Teammates only need:
 
 - XAMPP
 - Database import
-- Google API key
+
 
 After setup, they can run the same localhost URL:
 `http://localhost/pg_system`
@@ -98,12 +76,7 @@ After setup, they can run the same localhost URL:
 - Re-import `pg_system.sql`.
 - If `pg_system.sql` is not available in your copy, ask your teammate for the latest export and place it in `database/`.
 
-### Google API Issue
 
-- Confirm that `Maps JavaScript API` and `Places API` are enabled.
-- Check that `GOOGLE_MAPS_API_KEY` is present in your local `.env` file.
-- Make sure billing and API restrictions are configured correctly in Google Cloud.
-- Verify localhost referrer restrictions if autocomplete does not load.
 <<<<<<< HEAD
 
 =======
